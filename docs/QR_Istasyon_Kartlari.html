@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kampüs Avı - İstasyon QR Kartları</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; margin: 24px; }
+    h1 { color: #9e1b32; margin-bottom: 4px; }
+    .subtitle { color: #475569; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .card { background: #fff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 20px; text-align: center; page-break-inside: avoid; }
+    .badge { display: inline-block; background: #9e1b32; color: #fff; font-weight: 700; padding: 4px 10px; border-radius: 999px; font-size: 13px; margin-bottom: 8px; }
+    .station { font-size: 18px; font-weight: 700; margin: 6px 0; }
+    .qr-box { display: flex; justify-content: center; margin: 16px 0; min-height: 180px; align-items: center; }
+    .code { font-family: monospace; background: #f1f5f9; padding: 6px 10px; border-radius: 6px; font-weight: 700; font-size: 15px; }
+    .prereq { font-size: 12px; color: #64748b; margin-top: 8px; }
+    @media print { body { background: #fff; } .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <h1>Kampüs Görev Avı — İstasyon QR Kartları</h1>
+  <p class="subtitle">Senaryo: Kayıp Araştırma Dosyası (MAIN) • Hiçbir QR kodu doğru cevabı içermez.</p>
+  <button class="no-print" onclick="window.print()" style="margin-bottom:20px;padding:10px 18px;background:#9e1b32;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600;">Kartları Yazdır / PDF Olarak Kaydet</button>
+
+  <div class="grid" id="cards"></div>
+
+  <script>
+    const stations = [
+      { id: "T1", name: "Araştırma Ofisi", title: "Başlangıç Notu", code: "CQ:MAIN:T1", prereq: "Önkoşul: Yok" },
+      { id: "T2", name: "Kütüphane", title: "Coğrafya Sorusu", code: "CQ:MAIN:T2", prereq: "Önkoşul: T1" },
+      { id: "T3", name: "Laboratuvar", title: "Ayrık Matematik Sorusu", code: "CQ:MAIN:T3", prereq: "Önkoşul: T1" },
+      { id: "T4", name: "Öğrenci Merkezi", title: "Kilitli Kutu", code: "CQ:MAIN:T4", prereq: "Önkoşul: T2 ve T3" },
+      { id: "T5", name: "Güvenli Arşiv", title: "Son Arşiv Anahtarı", code: "CQ:MAIN:T5", prereq: "Önkoşul: T4" }
+    ];
+
+    const container = document.getElementById("cards");
+    stations.forEach(s => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="badge">${s.id}</div>
+        <div class="station">${s.name}</div>
+        <div>${s.title}</div>
+        <div class="qr-box" id="qr-${s.id}"></div>
+        <div class="code">${s.code}</div>
+        <div class="prereq">${s.prereq}</div>
+      `;
+      container.appendChild(card);
+      if (typeof QRCode !== "undefined") {
+        new QRCode(document.getElementById(`qr-${s.id}`), {
+          text: s.code,
+          width: 180,
+          height: 180,
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        document.getElementById(`qr-${s.id}`).textContent = "QR yüklenemedi (İnternet bağlantısı gerekli); manuel kod: " + s.code;
+      }
+    });
+  </script>
+</body>
+</html>

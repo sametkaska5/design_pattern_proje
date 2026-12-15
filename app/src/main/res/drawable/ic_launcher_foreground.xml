@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo, adaptive icon maskesinin (daire, kare vb.) güvenli alanına sığması için içeri çekilir. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/campus_logo"
+    android:inset="12%" />
